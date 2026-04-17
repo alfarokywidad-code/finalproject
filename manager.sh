@@ -5,7 +5,7 @@ do
         echo "3. search students"
         echo "4. exit"
         read s
-    if [ "$s" -eq 1 ]
+    if [ $s -eq 1 ]
     then
         echo "enter name"
         read n
@@ -14,6 +14,8 @@ do
         if [ $y -lt 18 ]
         then
                 echo "student is minor (not saved)"
+	else
+		echo "$n -$y" >> students.txt
 
         fi
 
@@ -25,8 +27,8 @@ do
     then
             echo "name"
             read search
-            if true; then
-                   grep -i $search students.txt
+            if grep -i $search students.txt
+	    then
                     echo "student found"
             else
                     echo "not found"
